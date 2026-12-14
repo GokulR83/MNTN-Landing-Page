@@ -1,30 +1,34 @@
-import './App.css';
-import { Nav, Hero, GetStarted, HikingEssentials, Key, Footer } from './sections';
-
+import { useRef, useState } from 'react';
+import { Nav, Footer, Hero } from './sections';
+import ContentSection from './components/ContentSection';
+import GuideModal from './components/GuideModal';
+import TrailPath from './components/TrailPath';
+import { guideSections } from './constants';
 
 function App() {
+  const [activeGuide, setActiveGuide] = useState(null);
+  const trailWrapperRef = useRef(null);
+
   return (
-    <main className='main-container'>
-      <section className='nav'>
-        <Nav/>
-      </section>
-        <section className=''>
-        <Hero/>
-        </section>
-        <section className='padding get'>
-        <GetStarted/>
-        </section>
-        <section className='padding height-container'>
-          <HikingEssentials/>
-        </section>
-        <section className='padding height-container'>
-          <Key/>
-        </section>
-        <section className='padding height-container'>
-          <Footer/>
-        </section>
-    </main>
-  )
+    <div className="app-shell">
+      <Nav />
+      <main>
+        <Hero />
+        <div className="sections-trail-wrapper" ref={trailWrapperRef}>
+          <TrailPath wrapperRef={trailWrapperRef} />
+          {guideSections.map((section) => (
+            <ContentSection
+              key={section.id}
+              item={section}
+              onReadMore={setActiveGuide}
+            />
+          ))}
+        </div>
+      </main>
+      <Footer />
+      <GuideModal item={activeGuide} onClose={() => setActiveGuide(null)} />
+    </div>
+  );
 }
 
 export default App;

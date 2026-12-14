@@ -1,55 +1,149 @@
 @font-face {
-  font-family: Chronicel-normal;
-  src: url('./assets/Fonts/Chronicle\ Display\ Black.otf');
+  font-family: 'Chronicle Display';
+  src: url('./assets/Fonts/Chronicle Display Roman.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
+
 @font-face {
-  font-family: Gilroy;
-  src: url('./assets/Fonts/Gilroy-Light.otf');
+  font-family: 'Chronicle Display';
+  src: url('./assets/Fonts/Chronicle Display Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
 }
+
 @font-face {
-  font-family: Chronicel-bold;
-  src: url('./assets/Fonts/Chronicle\ Display\ Semibold.otf');
+  font-family: 'Chronicle Display';
+  src: url('./assets/Fonts/Chronicle Display Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
 }
+
 @font-face {
-  font-family: Chronicel-bold;
-  src: url('./assets/Fonts/Chronicle\ Display\ Semibold.otf');
+  font-family: 'Gilroy';
+  src: url('./assets/Fonts/Gilroy-Light.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
+
 @font-face {
-  font-family: Gilroy-bold;
-  src: url('./assets/Fonts/Chronicle\ Display\ Semibold.otf');
+  font-family: 'Gilroy';
+  src: url('./assets/Fonts/Gilroy-ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
 }
-:root{
-  --primary-bg-color:#0B1D26;
-  --font-color:#ffffff;
-  --title-color:#FBD784;
-  --main-font:Chronicel;
-  --main-font-bold:Chronicel-bold;
-  --sub-font:Gilroy;
-  --sub-font-bold:Gilroy-bold;
-  --font-size:16px;
+
+:root {
+  --bg-primary: #0B1D26;
+  --bg-elevated: #112936;
+  --text-primary: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --text-subtle: rgba(255, 255, 255, 0.5);
+  --accent-gold: #FBD784;
+  --font-display: 'Chronicle Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Gilroy', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --container-max: 1462px;
+  --content-max: 1200px;
 }
-*{
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  font-size: 16px;
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  line-height:23px;
-  letter-spacing:0.5px;
-  word-spacing: 4px;
-  /* background-color: var(--primary-bg-color); */
-  color: white;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
   text-decoration: none;
-
 }
 
-.padding{
-  /* padding: 35px 0; */
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
-.get{
-  margin-top: 93vh;
+
+ul,
+ol {
+  list-style: none;
 }
-.height-container{
-  background-color: var(--primary-bg-color);
-  height: fit-content;
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 4px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.eyebrow-line {
+  width: 72px;
+  height: 2px;
+  background-color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.eyebrow-text {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+@media (max-width: 640px) {
+  .eyebrow {
+    gap: 14px;
+  }
+
+  .eyebrow-line {
+    width: 40px;
+  }
+
+  .eyebrow-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
